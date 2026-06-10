@@ -1,0 +1,11 @@
+name: default
+
+colors:
+  background: "#d8dfd0"
+  foreground: "#162018"
+  primary: "#244f5a"
+  secondary: "#6f7c76"
+  accent: "#0f6f88"
+  muted: "#8a8a8a"
+  highlight: "#ffff00"
+  shadow: "#000000"

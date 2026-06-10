@@ -1,0 +1,6 @@
+id: org.harbour.write
+name: Write
+runtime: native
+entry: builtin:write
+permissions:
+  - files:user_documents
