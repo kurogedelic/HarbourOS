@@ -311,7 +311,7 @@ fn cmd_theme_inspect(path: &str) -> Result<(), String> {
     }
 }
 
-fn run_launcher(gc: &mut graphics::canvas::GC, font: &fonts::Font, launcher_items: &[AppManifest], selected_index: &mut usize, device_profile: &DeviceProfile) -> Option<AppManifest> {
+fn run_launcher(gc: &mut graphics::canvas::GC, font: &fonts::UnicodeFont, launcher_items: &[AppManifest], selected_index: &mut usize, device_profile: &DeviceProfile) -> Option<AppManifest> {
     // Clear with background
     gc.clear(graphics::canvas::ColorRole::Background);
 
@@ -343,7 +343,7 @@ fn run_launcher(gc: &mut graphics::canvas::GC, font: &fonts::Font, launcher_item
             &manifest.name,
             color,
         );
-        y += 20; // Each item is 20 pixels tall (6x8 font with some spacing)
+        y += 20; // Each item is 20 pixels tall (adjust for M+ font size)
     }
 
     // Draw status bar
@@ -368,7 +368,7 @@ fn run_launcher(gc: &mut graphics::canvas::GC, font: &fonts::Font, launcher_item
     None
 }
 
-fn run_app(gc: &mut graphics::canvas::GC, font: &fonts::Font, manifest: &AppManifest, device_profile: &DeviceProfile) -> bool {
+fn run_app(gc: &mut graphics::canvas::GC, font: &fonts::UnicodeFont, manifest: &AppManifest, device_profile: &DeviceProfile) -> bool {
     // Returns true if the app wants to exit (to go back to launcher)
     // Clear with background
     gc.clear(graphics::canvas::ColorRole::Background);
@@ -471,7 +471,7 @@ fn load_builtin_apps() -> Vec<AppManifest> {
     ]
 }
 
-fn draw_error_screen(gc: &mut graphics::canvas::GC, font: &fonts::Font, message: &str, device_profile: &DeviceProfile) {
+fn draw_error_screen(gc: &mut graphics::canvas::GC, font: &fonts::UnicodeFont, message: &str, device_profile: &DeviceProfile) {
     gc.clear(graphics::canvas::ColorRole::Background);
 
     // Title bar
@@ -518,6 +518,10 @@ fn draw_error_screen(gc: &mut graphics::canvas::GC, font: &fonts::Font, message:
 }
 
 fn run_gui(device_profile_name: &str) -> Result<(), String> {
+    // Disable anti-aliasing for crisp bitmap fonts
+    sdl2::hint::set("SDL_RENDER_SCALE_QUALITY", "0");
+    sdl2::hint::set("SDL_HINT_RENDER_SCALE_QUALITY", "0");
+
     let sdl_context = init().map_err(|e| e.to_string())?;
     let video_subsystem = sdl_context.video().map_err(|e| e.to_string())?;
 
@@ -546,7 +550,7 @@ fn run_gui(device_profile_name: &str) -> Result<(), String> {
                     shadow: "#000000".to_string(),
                 },
             );
-            let font = &fonts::DEFAULT_6X8_FONT;
+            let font = &fonts::mplus_f10r::MPLUS_10X13_FONT;
             let mut event_pump = sdl_context.event_pump().map_err(|e| e.to_string())?;
             let message = format!("Failed to load device profile: {}", e);
             'err: loop {
@@ -598,7 +602,7 @@ fn run_gui(device_profile_name: &str) -> Result<(), String> {
                 highlight: "#ffffff".to_string(),
                 shadow: "#000000".to_string(),
             });
-            let font = &fonts::DEFAULT_6X8_FONT;
+            let font = &fonts::mplus_f10r::MPLUS_10X13_FONT;
             let mut event_pump = sdl_context.event_pump().map_err(|e| e.to_string())?;
             let message = format!("Failed to load theme: {}", e);
             'err: loop {
@@ -618,8 +622,8 @@ fn run_gui(device_profile_name: &str) -> Result<(), String> {
     // Create graphics context
     let mut gc = graphics::canvas::GC::new(canvas, theme);
 
-    // Get the default font
-    let font = &fonts::DEFAULT_6X8_FONT;
+    // Get the default font (M+ ASCII font)
+    let font = &fonts::mplus_f10r::MPLUS_10X13_FONT;
 
     let mut event_pump = sdl_context.event_pump().map_err(|e| e.to_string())?;
 
@@ -635,16 +639,16 @@ fn run_gui(device_profile_name: &str) -> Result<(), String> {
 
     let mut selected_index: usize = 0;
     let mut screen = Screen::Launcher;
-    let start = Instant::now();
-    let demo_duration = std::time::Duration::from_secs(3); // Run for 3 seconds then auto-quit
+    let _start = Instant::now(); // For debugging purposes
+    // let demo_duration = std::time::Duration::from_secs(3); // Demo mode disabled
     let mut frame_count = 0;
 
     'running: loop {
-        // Auto-quit after demo_duration
-        if start.elapsed() > demo_duration {
-            eprintln!("Auto-quitting after {} seconds", demo_duration.as_secs());
-            break 'running;
-        }
+        // Demo mode auto-quit disabled - remove or comment this section
+        // if start.elapsed() > demo_duration {
+        //     eprintln!("Auto-quitting after {} seconds", demo_duration.as_secs());
+        //     break 'running;
+        // }
 
         for event in event_pump.poll_iter() {
             // Convert SDL event to internal event

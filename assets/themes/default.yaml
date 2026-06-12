@@ -1,11 +1,11 @@
 name: default
 
 colors:
-  background: "#d8dfd0"
-  foreground: "#162018"
-  primary: "#244f5a"
-  secondary: "#6f7c76"
-  accent: "#0f6f88"
-  muted: "#8a8a8a"
-  highlight: "#ffff00"
+  background: "#000000"
+  foreground: "#ffb040"
+  primary: "#ffb040"
+  secondary: "#d48a20"
+  accent: "#ffd060"
+  muted: "#6a4a18"
+  highlight: "#fff0a0"
   shadow: "#000000"
