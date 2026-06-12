@@ -1,91 +1,372 @@
-# Harbour
+# Harbour OS
 
-Harbour is a portable, low-level console runtime targeting small Linux devices. It provides a minimal graphical shell, theme-driven rendering, device-profile-aware layout, and an extensible builtin/external app model. The long-term goal is a self-contained runtime that can run on everything from a Raspberry Pi Zero to a small SPI LCD panel.
+Harbour OS is a panel-based personal information environment designed for humans and agents.
 
-## Current status
 
-- Bitmap font rendering (6x8 glyphs; anti-alias off)
-- Launcher UI with keyboard navigation
-- Theme roles (background / foreground / primary / secondary / accent / muted / highlight / shadow)
-- Device profiles (`devices/*.yaml`) with rotation, scale, fullscreen, backend
-- Input abstraction layer (keyboard active; encoder / pointer / GPIO prepared)
-- App manifest loader (`apps/*/app.yaml`) with builtin fallback
-- Fatal init error overlay in GUI
-- `cargo build` and `cargo clippy -- -D warnings` clean
+It runs on top of Linux and focuses on journals, projects, devices, and long-lived knowledge rather than applications, files, and windows.
 
-## Build
 
-```bash
-cargo build
+Harbour is inspired by ideas explored by Mobile Gear, Canon CAT, Newton, General Magic, Magic Cap, Knowledge Navigator, Psion, and Pomera.
+
+
+The project asks a simple question:
+
+
+> What would personal computing look like if it evolved around knowledge, projects, and agents instead of notifications, apps, and social feeds?
+
+
+---
+
+
+# What Harbour Is
+
+
+Harbour is:
+
+
+- a panel-oriented environment
+- an action-oriented architecture
+- an agent-friendly runtime
+- a personal logbook and project console
+- a lightweight environment for Linux systems
+
+
+Harbour is not:
+
+
+- a desktop environment
+- a window manager
+- a cyberdeck launcher
+- a Linux distribution
+- a chatbot frontend
+- a replacement for the Linux kernel
+
+
+Linux remains responsible for:
+
+
+- hardware drivers
+- networking
+- storage
+- audio
+- process management
+
+
+Harbour focuses on information, interaction, and organization.
+
+
+---
+
+
+# Core Principles
+
+
+## Panels for Humans
+
+
+Humans interact through panels.
+
+
+Panels are persistent information surfaces.
+
+
+Examples:
+
+
+```txt
+Today
+Projects
+Journal
+Devices
+Clock
+Agent
+MIDI
 ```
 
-## Run
 
-```bash
-# default device profile
-cargo run -- run --device default
+Panels may be:
 
-# or after installing the binary
-harbour run --device default
+
+- focused
+- reordered
+- minimized
+
+
+Panels do not overlap.
+
+
+Harbour intentionally avoids the desktop and window metaphor.
+
+
+---
+
+
+## Actions for Agents
+
+
+All functionality is exposed through actions.
+
+
+Examples:
+
+
+```txt
+journal.append
+journal.search
+
+
+project.list
+project.status
+
+
+device.status
+
+
+timer.start
+timer.stop
 ```
 
-## Directory structure
 
+Actions are the stable interface of the system.
+
+
+Humans, scripts, external tools, and AI agents all use the same actions.
+
+
+---
+
+
+## One Registry
+
+
+Harbour is built around a central registry.
+
+
+Modules register:
+
+
+- actions
+- panels
+- metadata
+
+
+The shell renders panels.
+
+
+Agents call actions.
+
+
+The registry connects both worlds.
+
+
+---
+
+
+## Device Independent
+
+
+Harbour is designed to run on multiple devices.
+
+
+Examples:
+
+
+- Raspberry Pi
+- Raspberry Pi Zero
+- Raspberry Pi 3A+
+- Cardputer-class systems
+- Desktop Linux
+- Future Harbour hardware
+
+
+Device-specific differences are handled through device profiles.
+
+
+The information model remains the same.
+
+
+---
+
+
+## Agent Independent
+
+
+Harbour does not depend on a specific AI provider.
+
+
+Harbour may communicate with:
+
+
+- Hermes Agent
+- Claude-based agents
+- OpenAI-based agents
+- local models
+- future systems
+
+
+Agents are replaceable.
+
+
+Actions remain.
+
+
+The system is built around skills and capabilities rather than models.
+
+
+---
+
+
+# Architecture
+
+
+```txt
+Modules
+    ↓
+Action Registry
+    ↓
+Harbour Daemon
+    ↓
+Panel Registry
+    ↓
+Harbour Shell
 ```
-src/
-  main.rs          # CLI, runtime bootstrap, launcher, app frame
-  graphics/
-    canvas.rs      # ColorRole-driven rendering primitive
-    mod.rs
-  fonts.rs         # Bitmap font (6x8 real ASCII glyphs)
-  input.rs         # SDL-to-internal event abstraction
 
-devices/
-  default.yaml     # default device profile
-  harbour-model-100.yaml
 
-assets/
-  themes/
-    default.yaml   # default theme colors
+The daemon provides:
 
-apps/               # drop-in app manifests (app.yaml)
+
+- registration
+- routing
+- state management
+- discovery
+
+
+Modules provide functionality.
+
+
+The shell provides presentation.
+
+
+Agents provide reasoning.
+
+
+No component owns the entire system.
+
+
+---
+
+
+# User Interface Philosophy
+
+
+Harbour uses a restrained visual language.
+
+
+Rules:
+
+
+- bitmap fonts
+- no anti-aliasing
+- integer coordinates
+- theme roles instead of raw RGB values
+- panel-based navigation
+- keyboard-first design
+- touch support when appropriate
+- rotary encoders supported where available
+
+
+The goal is clarity and longevity rather than visual novelty.
+
+
+---
+
+
+# Information Model
+
+
+Harbour is organized around information rather than applications.
+
+
+Examples:
+
+
+```txt
+Journal
+Projects
+Notes
+Devices
+Tasks
+Knowledge
+Agent Conversations
 ```
 
-## Supported device profile fields
 
-```yaml
-display:
-  width: 640
-  height: 240
-rotation: 0         # 0 / 90 / 180 / 270
-scale: 1            # integer
-fullscreen: false   # true / false
-backend: window     # window / kmsdrm
+The emphasis is on continuity.
 
-input:
-  keyboard: true
-  encoders: 0
-  pointer: optional # true / false / omitted
-  gpio: false       # true / false / omitted
+
+Information should remain useful across years of use.
+
+
+---
+
+
+# Why Harbour Exists
+
+
+Modern computing is dominated by:
+
+
+- notifications
+- applications
+- feeds
+- cloud silos
+
+
+Harbour explores a different path.
+
+
+A place where:
+
+
+- journals accumulate
+- projects evolve
+- agents assist
+- knowledge remains accessible
+
+
+The goal is not to recreate the past.
+
+
+The goal is to continue exploring futures that were imagined but never fully realized.
+
+
+---
+
+
+# Long-Term Direction
+
+
+Future work may include:
+
+
+- agent integration
+- skill discovery
+- MCP interoperability
+- WASM modules
+- external automation
+- MIDI integration
+- hardware integration
+- dedicated Harbour consoles
+
+
+These are implementation details.
+
+
+The central idea remains unchanged:
+
+
+```txt
+Panels for Humans.
+Actions for Agents.
+One Registry Between Them.
 ```
-
-## Theme roles
-
-Harbour intentionally avoids raw RGB in app code. Drawing is expressed via theme roles so a device or user can repaint the whole system by swapping a single YAML file.
-
-## Roadmap
-
-- Canvas abstraction hardening (e.g. true `invert_rect`, text helpers)
-- Bitmap font expansion (8x12, 8x16, eventual BDF support)
-- KMSDRM / fullscreen backend
-- Builtin apps:
-  - Write
-  - Files
-  - MIDI
-- External runtimes:
-  - Pyxel
-  - Love2D
-
-## License
-
-TBD
