@@ -1,5 +1,5 @@
 # HarbourOS
 
-A lightweight Debian-based operating system for portable computers. HarbourShell is the standard system shell, developed independently of the OS image and hardware support.
+A lightweight Debian-based operating system for portable computers. [HarbourShell](https://github.com/kurogedelic/HarbourShell) is the independent system shell, imported as a pinned ARM64 Debian package at build time.
 
-The first target is Cardputer Zero (ARM64). The initial build scaffold lives in [image/](image/README.md). It currently produces a Debian root filesystem only; bootable images and hardware integration are not yet available.
+The first target is Cardputer Zero. See [image/](image/README.md) for the root filesystem build. Bootable images and board integration are not yet available.

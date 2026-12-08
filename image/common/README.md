@@ -1,7 +1,5 @@
-# Common system configuration
+# Common userspace
 
-The package list is deliberately minimal. Add runtime dependencies after checking the actual HarbourShell build.
+HarbourShell is imported as its upstream deb, including assets and license notices. Do not run its stock-system installer against the build host. HarbourOS overrides the user service's stock launcher fallback without editing the imported package.
 
-HarbourShell should be installed as a separately versioned component. The final system should launch it directly through systemd under an unprivileged account with only required device permissions. Display backend, executable path, session setup and recovery behavior must be verified before enabling a service.
-
-Keep the panel/action registry and existing Rust runtime independent of the image builder. Avoid Raspberry Pi-specific assumptions in common userspace. No desktop environment or stock launcher is required by default.
+The initial system preset is intentionally small. Validate static dependencies and user-session services during board bring-up. A first-boot setup must create UID 1000, configure required device permissions, enable linger and enable the shell user unit before automatic shell startup is supported.

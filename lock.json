@@ -1,0 +1,13 @@
+{
+  "debian": {
+    "suite": "trixie",
+    "architecture": "arm64",
+    "mirror": "https://deb.debian.org/debian"
+  },
+  "harbour_shell": {
+    "repository": "https://github.com/kurogedelic/HarbourShell",
+    "tag": "v0.4.0",
+    "url": "https://github.com/kurogedelic/HarbourShell/releases/download/v0.4.0/harbour-shell_0.4.0_arm64.deb",
+    "sha256": "95ef9fcc120774847b1ea2d1f1e51abbddef0ce5df17bdcd9ae9bc056e11bf34"
+  }
+}

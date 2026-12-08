@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-if [[ $# -ne 1 || "$1" != /* || "$1" == / ]]; then
-    echo "Usage: sudo bash $0 /absolute/path/to/new-rootfs" >&2
-    exit 2
-fi
-if [[ $EUID -ne 0 || $(uname -m) != aarch64 ]]; then
-    echo "An ARM64 Linux build host and root privileges are required." >&2
-    exit 1
-fi
-command -v debootstrap >/dev/null || { echo "Install debootstrap first." >&2; exit 1; }
-target=$1
-if [[ -e "$target" || -L "$target" ]]; then
-    echo "Target must not already exist." >&2
-    exit 1
-fi
-base=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-packages=$(grep -Ev '^[[:space:]]*(#|$)' "$base/common/packages.txt" | paste -sd, -)
-debootstrap --arch=arm64 --variant=minbase --include="$packages" \
-    trixie "$target" https://deb.debian.org/debian
-echo "Root filesystem ready; board integration and image assembly remain required."
+base=$(cd "$(dirname "$0")/.." && pwd)
+target=${1:?Usage: build-rootfs.sh /absolute/path/rootfs.tar}
+[[ "$target" == /* && "$target" == *.tar && ! -e "$target" ]]
+[[ $EUID == 0 && $(uname -m) == aarch64 ]]
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+deb=$(bash "$base/image/import-shell.sh" "${HARBOUR_CACHE:-/cache}")
+cp "$deb" "$work/harbour-shell.deb"
+(cd "$work" && dpkg-scanpackages . /dev/null > Packages)
+packages=$(grep -Ev '^[[:space:]]*(#|$)' "$base/image/common/packages.txt" | paste -sd, -)
+suite=$(jq -er '.debian.suite' "$base/lock.json")
+mirror=$(jq -er '.debian.mirror' "$base/lock.json")
+mmdebstrap --mode=root --variant=minbase --architectures=arm64 \
+    --aptopt='APT::Install-Recommends "false"' \
+    --include="$packages,harbour-shell" \
+    --customize-hook="bash $base/image/common/customize.sh \$1" \
+    "$suite" "$work/rootfs.tar" \
+    "deb $mirror $suite main" "deb [trusted=yes] copy://$work ./"
+mv "$work/rootfs.tar" "$target"
+echo "Root filesystem built; BSP and SD image assembly are still required."

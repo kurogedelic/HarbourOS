@@ -1,35 +1,14 @@
 # HarbourOS image builder
 
-HarbourOS extends the existing Harbour personal information environment into a bootable Linux system. The existing runtime, panel model and action registry remain independent of the distribution.
+Debian 13 ARM64 userspace with separately packaged HarbourShell. The shell source is not copied or forked here. The released ARM64 deb is imported from the HarbourShell repository, pinned by URL and SHA-256 in ../lock.json. Updating the shell means updating that lock entry.
 
-The first target is Cardputer Zero (ARM64). Debian 13 (trixie) supplies the userspace; Raspberry Pi firmware, kernel and M5Stack board support belong to the device layer. HarbourShell is the standard system UI, analogous in role to SpringBoard, and starts without the stock launcher.
+Run `bash build.sh` from the repository root (Docker with linux/arm64 support required). Output: out/rootfs.tar. Remove the old output before rebuilding. The privileged container is needed for mmdebstrap; only run trusted sources on a trusted build host.
 
-## Layout
+This is a rootfs build stage, not a bootable image. The shell package is installed with an OS-specific systemd drop-in removing the stock APPLaunch fallback. First-boot account creation, linger, device access, LCD device mapping, kernel/firmware and partition assembly remain unimplemented. Do not flash the tarball.
 
-- `common/`: distribution-independent configuration and system service templates
-- `boards/cardputer-zero/`: device-specific boot and hardware integration
-- `build-rootfs.sh`: initial Debian root filesystem bootstrap
+Debian package versions and the builder base image are not yet pinned; the shell artifact alone is locked. The import checks its digest and package architecture before use.
 
-## Initial milestone
-
-1. Bootstrap a minimal Debian ARM64 root filesystem.
-2. Integrate verified board firmware, kernel, device tree and drivers.
-3. Boot on Cardputer Zero and test display, keyboard, audio and networking.
-4. Package a pinned HarbourShell release and start it as an unprivileged user.
-5. Produce a bootable SD card image and measure startup time and idle memory.
-
-Run the rootfs bootstrap on an ARM64 Debian Linux build host with debootstrap installed:
-
-```sh
-sudo bash image/build-rootfs.sh /absolute/path/to/new-rootfs
-```
-
-This creates a root filesystem only, not a bootable image. No board binaries or shell binaries are bundled yet. Cross-architecture bootstrap, provisioning and disk image assembly are deferred.
-
-## References
-
-- https://github.com/therezor/CardPuterZeroOS
+References (not dependencies):
+- https://github.com/therezor/CardPuterZeroOS/tree/main/os
 - https://github.com/djkaos81/NimbleZero
 - https://github.com/CardputerZero/pi-gen
-
-These are references, not runtime dependencies. Review individual licenses before incorporating code or binaries. Keep the base image reproducible and board-specific changes isolated. Do not embed personal credentials or shared default passwords.

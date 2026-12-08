@@ -2,5 +2,13 @@ systemd-sysv
 udev
 ca-certificates
 dbus
+dbus-user-session
 iproute2
 kmod
+network-manager
+pipewire
+pipewire-pulse
+wireplumber
+alsa-utils
+bluez
+xdg-user-dirs
