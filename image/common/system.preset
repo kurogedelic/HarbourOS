@@ -1,3 +1,4 @@
 enable NetworkManager.service
 enable bluetooth.service
+enable harbour-panel.service
 disable *
