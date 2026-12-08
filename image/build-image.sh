@@ -9,12 +9,13 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/repo" "$work/root" "$work/boot"
 bash /src/image/boards/cardputer-zero/build-bsp.sh "$work" "$work/repo"
 bash /src/image/build-rootfs.sh "$work/rootfs.tar" "$work/repo"
-tar -xf "$work/rootfs.tar" -C "$work/root"
+tar --numeric-owner -xf "$work/rootfs.tar" -C "$work/root"
 boot="$work/root/boot/firmware"
 # Raspberry Pi package hooks normally populate this directory.
 for file in bootcode.bin start.elf fixup.dat kernel8.img bcm2710-rpi-cm0.dtb; do
     [[ -s "$boot/$file" ]] || { echo "Missing boot artifact: $file" >&2; exit 1; }
 done
+[[ -s "$boot/initramfs8" ]] || { echo 'Missing initramfs8' >&2; exit 1; }
 cp -a "$boot/." "$work/boot/"
 find "$boot" -mindepth 1 -delete
 cp /src/image/boards/cardputer-zero/config.txt "$work/boot/config.txt"
@@ -33,6 +34,7 @@ start=532480,size=6291456,type=83
 EOF
 dd if="$work/boot.fat" of="$img" bs=512 seek=8192 conv=notrunc,sparse status=none
 dd if="$work/root.ext4" of="$img" bs=512 seek=532480 conv=notrunc,sparse status=none
+sfdisk --verify "$img"
 fsck.vfat -n "$work/boot.fat"
 e2fsck -fn "$work/root.ext4"
 xz -T0 -6 "$img"

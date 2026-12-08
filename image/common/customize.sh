@@ -26,5 +26,5 @@ mkdir -p "$root/boot/firmware/overlays"
 cp "$root/usr/lib/harbouros/overlays/"*.dtbo "$root/boot/firmware/overlays/"
 printf 'PARTUUID=68617262-01 /boot/firmware vfat defaults,noatime 0 2\nPARTUUID=68617262-02 / ext4 defaults,noatime 0 1\n' > "$root/etc/fstab"
 rm -f "$root/etc/apt/sources.list.d/"*mmdebstrap* 
-printf 'deb https://deb.debian.org/debian trixie main\ndeb https://deb.debian.org/debian-security trixie-security main\n' > "$root/etc/apt/sources.list"
+printf 'deb https://deb.debian.org/debian trixie main\ndeb https://deb.debian.org/debian trixie-updates main\ndeb https://security.debian.org/debian-security trixie-security main\n' > "$root/etc/apt/sources.list"
 : > "$root/etc/machine-id"

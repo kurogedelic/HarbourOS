@@ -1,0 +1,47 @@
+name: Build HarbourOS
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**.sh'
+      - 'lock.json'
+      - '.github/workflows/build-image.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate build scripts
+        run: bash tests/check-source.sh
+  image:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build experimental image
+        shell: bash
+        run: |
+          set -o pipefail
+          bash build.sh 2>&1 | tee build.log
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 7
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: HarbourOS-cardputer-zero
+          path: out/HarbourOS-cardputer-zero.img.xz*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

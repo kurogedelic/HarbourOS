@@ -34,4 +34,4 @@ Debian packages, Linux kernel, Raspberry Pi firmware and other firmware retain t
 
 ## Distribution status
 
-This is a source-stage attribution record, not a complete binary distribution compliance manifest. Before publishing an image, verify the exact component licenses, retain applicable notices, satisfy corresponding-source obligations, and verify firmware redistribution terms. The license for original HarbourOS build code is a separate project decision; these notices do not license that code.
+This is a source-stage attribution record, not a complete binary distribution compliance manifest. Before publishing an image, verify the exact component licenses, retain applicable notices, satisfy corresponding-source obligations, and verify firmware redistribution terms. Original HarbourOS build code is GPL-3.0-only; these notices preserve the applicable upstream licenses. This does not relicense separately distributed components or historical third-party material.

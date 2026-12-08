@@ -16,4 +16,6 @@ mmdebstrap --mode=root --variant=minbase --architectures=arm64 \
     --include="$packages,harbour-shell,harbour-cardputer-bsp,$vendor" \
     --customize-hook='bash /src/image/common/customize.sh "$1"' \
     trixie "$target" "deb https://deb.debian.org/debian trixie main" \
+    "deb https://deb.debian.org/debian trixie-updates main" \
+    "deb https://security.debian.org/debian-security trixie-security main" \
     "deb [trusted=yes] copy://$repo ./"

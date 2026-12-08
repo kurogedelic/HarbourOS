@@ -7,3 +7,7 @@ This pipeline has not been executed or boot-tested. Boot firmware package hooks,
 The kernel, BSP source and shell are pinned; Debian userspace and Docker base are not fully reproducible yet. Review third-party source and redistribution obligations before publishing binaries.
 
 See the [acknowledgements](../README.md#acknowledgements) and [third-party notices](../THIRD_PARTY_NOTICES.md) for the upstream projects and specific implementation references.
+
+## GitHub Actions
+
+Run **Build HarbourOS** manually from the Actions tab. The workflow runs source checks, builds on an ARM64 runner and uploads the compressed image and build log. Pull requests run only the source checks. Artifacts are experimental and are not a verified release.

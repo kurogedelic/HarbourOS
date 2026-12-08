@@ -16,3 +16,7 @@ HarbourOS is an independent project made possible by the work of the Linux and C
 Thank you to the maintainers and contributors for sharing their work.
 
 HarbourOS is unofficial and is not affiliated with or endorsed by these projects. See [Third-party notices](THIRD_PARTY_NOTICES.md) for source attribution and licensing information.
+
+## License
+
+Original HarbourOS build and integration code is licensed under GPL-3.0-only. Imported packages, upstream drivers, firmware and previously licensed third-party material retain their own licenses. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

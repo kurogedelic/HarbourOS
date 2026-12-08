@@ -12,3 +12,11 @@ wireplumber
 alsa-utils
 bluez
 xdg-user-dirs
+libpam-systemd
+wpasupplicant
+wireless-regdb
+polkitd
+e2fsprogs
+dosfstools
+initramfs-tools
+systemd-timesyncd
