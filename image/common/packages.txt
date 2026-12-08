@@ -1,0 +1,6 @@
+systemd-sysv
+udev
+ca-certificates
+dbus
+iproute2
+kmod
