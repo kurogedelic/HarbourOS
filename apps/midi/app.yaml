@@ -1,6 +1,0 @@
-id: org.harbour.midi
-name: MIDI
-runtime: native
-entry: builtin:midi
-permissions:
-  - midi:out

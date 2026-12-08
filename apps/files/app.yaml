@@ -1,6 +1,0 @@
-id: org.harbour.files
-name: Files
-runtime: native
-entry: builtin:files
-permissions:
-  - files:user_documents
