@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Debian image construction informed by Gh0st OS (REZOR, MIT).
+# See THIRD_PARTY_NOTICES.md and LICENSES/Gh0st-OS-MIT.txt.
 set -euo pipefail
 base=/src
 target=${1:?output tar}

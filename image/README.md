@@ -6,4 +6,4 @@ This pipeline has not been executed or boot-tested. Boot firmware package hooks,
 
 The kernel, BSP source and shell are pinned; Debian userspace and Docker base are not fully reproducible yet. Review third-party source and redistribution obligations before publishing binaries.
 
-References: https://github.com/therezor/CardPuterZeroOS/tree/main/os and https://github.com/djkaos81/NimbleZero (not runtime dependencies).
+See the [acknowledgements](../README.md#acknowledgements) and [third-party notices](../THIRD_PARTY_NOTICES.md) for the upstream projects and specific implementation references.

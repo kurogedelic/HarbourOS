@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Image assembly approach informed by Gh0st OS (REZOR, MIT).
+# https://github.com/therezor/CardPuterZeroOS/blob/d8f06ccfc1223f70be5a7fae4afc84fcd21551c3/os/image/build-image.sh
+# See THIRD_PARTY_NOTICES.md and LICENSES/Gh0st-OS-MIT.txt.
 set -euo pipefail
 [[ $(uname -m) == aarch64 ]]
 work=$(mktemp -d)
