@@ -15,13 +15,15 @@ install -d "$root/var/lib/systemd/linger" "$root/home/harbour/.config/systemd/us
 touch "$root/var/lib/systemd/linger/harbour"
 ln -s /usr/lib/systemd/user/harbour-shell.service "$root/home/harbour/.config/systemd/user/default.target.wants/harbour-shell.service"
 chroot "$root" chown -R harbour:harbour /home/harbour/.config
-systemctl --root="$root" preset-all
-systemctl --root="$root" disable NetworkManager-wait-online.service
-systemctl --root="$root" enable harbour-panel.service
+chroot "$root" /usr/bin/systemctl --root=/ preset-all
+chroot "$root" /usr/bin/systemctl --root=/ disable NetworkManager-wait-online.service
+chroot "$root" /usr/bin/systemctl --root=/ enable harbour-panel.service
 # Select external IMU modules over matching in-tree drivers.
 mkdir -p "$root/etc/depmod.d"
 printf 'search extra updates built-in\n' > "$root/etc/depmod.d/harbour.conf"
 depmod -b "$root" "$kver"
+# Regenerate initramfs after staging the external modules.
+chroot "$root" update-initramfs -u -k "$kver"
 mkdir -p "$root/boot/firmware/overlays"
 cp "$root/usr/lib/harbouros/overlays/"*.dtbo "$root/boot/firmware/overlays/"
 printf 'PARTUUID=68617262-01 /boot/firmware vfat defaults,noatime 0 2\nPARTUUID=68617262-02 / ext4 defaults,noatime 0 1\n' > "$root/etc/fstab"
