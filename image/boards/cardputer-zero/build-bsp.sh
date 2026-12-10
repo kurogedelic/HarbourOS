@@ -52,6 +52,15 @@ install -D -m644 "$m/tca8418-1.0/tca8418_keypad_m5stack_keymap.map" "$stage/usr/
 install -D -m755 "$m/st7789v-1.0/fb_load" "$stage/usr/sbin/fb_load"
 install -D -m644 /src/image/boards/cardputer-zero/panel-init.service "$stage/usr/lib/systemd/system/harbour-panel.service"
 install -D -m755 /src/image/boards/cardputer-zero/panel-init.sh "$stage/usr/libexec/harbour-panel-init"
+python3 /src/image/boards/cardputer-zero/make-boot-assets.py "$work/boot-assets"
+install -D -m644 "$work/boot-assets/harbour-boot.rgb565" "$stage/usr/share/harbouros/harbour-boot.rgb565"
+install -D -m644 "$work/boot-assets/harbour-boot.wav" "$stage/usr/share/harbouros/harbour-boot.wav"
+install -D -m755 /src/image/boards/cardputer-zero/serial-getty.sh "$stage/usr/libexec/harbour-serial-getty"
+install -D -m644 /src/image/boards/cardputer-zero/serial-getty.conf "$stage/usr/lib/systemd/system/serial-getty@ttyS0.service.d/10-harbouros.conf"
+install -D -m644 /src/image/boards/cardputer-zero/serial-getty.conf "$stage/usr/lib/systemd/system/serial-getty@ttyGS0.service.d/10-harbouros.conf"
+install -D -m644 /src/image/boards/cardputer-zero/usb-serial.conf "$stage/etc/modules-load.d/harbour-usb-serial.conf"
+install -D -m644 /src/image/boards/cardputer-zero/display-modules.conf "$stage/etc/modules-load.d/harbour-display.conf"
+install -D -m644 /src/image/boards/cardputer-zero/user-session-panel.conf "$stage/usr/lib/systemd/system/user@1000.service.d/10-harbour-panel.conf"
 cat > "$stage/DEBIAN/control" <<EOF
 Package: harbour-cardputer-bsp
 Version: 0.1

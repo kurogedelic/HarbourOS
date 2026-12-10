@@ -7,6 +7,8 @@ display_auto_detect=0
 dtparam=i2c_arm=on
 dtparam=i2s=on
 dtparam=spi=on
+# Keep the Grove connector on UART; HIGH connects it to the internal I2C1 bus.
+gpio=4=op,dl
 dtparam=audio=off
 dtoverlay=vc4-kms-v3d,cma-64
 disable_fw_kms_setup=1
